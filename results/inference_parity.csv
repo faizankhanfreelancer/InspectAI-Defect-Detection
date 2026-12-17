@@ -1,0 +1,5 @@
+model,max_probability_difference,mask_agreement,status
+Original_C,0.0,1.0,PASS
+Progressive_E3,0.0,1.0,PASS
+End_to_End_E1,0.0,1.0,PASS
+HR_DPGS_E3,0.0,1.0,PASS

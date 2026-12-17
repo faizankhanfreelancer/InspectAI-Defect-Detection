@@ -1,0 +1,2 @@
+total_parameters,additional_parameters,initial_bias,weight_gradient,bias_gradient,clean_logit_difference,glare_logit_difference,probability_difference,changed_class_pixels,smooth_correction,thin_detail_correction,controlled_protection_percent,maximum_correction,correction_limit,device
+13159500,32,0.001,5.492069721221924,0.3518907427787781,1.52587890625e-05,6.771087646484375e-05,2.3283064365386963e-09,0,0.3518954813480377,0.0,100.0,0.35189083218574524,0.75,cpu

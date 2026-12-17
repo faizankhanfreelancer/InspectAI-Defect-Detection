@@ -1,0 +1,25 @@
+{
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "batch_size": 4,
+    "seed": 42,
+    "stage_1": {
+        "encoder_lr": 0.0,
+        "decoder_lr": 0.0,
+        "head_lr": 0.0001,
+        "gate_lr": 0.001
+    },
+    "stage_2": {
+        "encoder_lr": 0.0,
+        "decoder_lr": 5e-05,
+        "head_lr": 0.0001,
+        "gate_lr": 0.0005
+    },
+    "stage_3": {
+        "encoder_lr": 1e-05,
+        "decoder_lr": 3e-05,
+        "head_lr": 5e-05,
+        "gate_lr": 0.0001
+    }
+}

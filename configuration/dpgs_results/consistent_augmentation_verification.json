@@ -1,0 +1,10 @@
+{
+    "same_epoch_reproducible": true,
+    "different_epoch_glare_changed": true,
+    "ground_truth_unchanged": true,
+    "overlap_consistency": true,
+    "training_patches": 35180,
+    "validation_patches": 7544,
+    "background_penalty_overlap": 0,
+    "actual_training_performed": false
+}

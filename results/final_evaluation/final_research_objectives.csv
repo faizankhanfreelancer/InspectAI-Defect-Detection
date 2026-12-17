@@ -1,0 +1,4 @@
+model,micro_recall_improved,severe_micro_preserved,overall_dice_preserved,clean_dice_preserved,thin_recall_improved,low_contrast_improved,new_glare_FP_reduced_10pct,total_glare_FP_not_increased
+Progressive_E3,False,True,True,True,True,True,False,False
+End_to_End_E1,False,True,True,True,True,True,True,True
+HR_DPGS_E3,True,True,True,True,False,True,True,True

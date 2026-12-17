@@ -1,0 +1,10 @@
+segmentation-models-pytorch==0.6.0
+numpy==2.1.3
+opencv-python-headless==4.14.0.94
+pandas==2.3.3
+pillow==13.0.0
+pillow-heif==1.9.0
+fastapi==0.135.1
+pydantic==2.12.5
+uvicorn==0.41.0
+python-multipart==0.0.22

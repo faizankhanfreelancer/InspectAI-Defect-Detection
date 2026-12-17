@@ -1,0 +1,54 @@
+[
+    {
+        "model": "Original_C",
+        "file": "models/Original_C.pt",
+        "architecture": "standard",
+        "thresholds": [
+            0.5,
+            0.6,
+            0.55,
+            0.2
+        ],
+        "parameters": 13159468,
+        "size_MB": 50.73
+    },
+    {
+        "model": "Progressive_E3",
+        "file": "models/Progressive_E3.pt",
+        "architecture": "standard",
+        "thresholds": [
+            0.4,
+            0.55,
+            0.5,
+            0.2
+        ],
+        "parameters": 13159500,
+        "size_MB": 50.73
+    },
+    {
+        "model": "End_to_End_E1",
+        "file": "models/End_to_End_E1.pt",
+        "architecture": "standard",
+        "thresholds": [
+            0.45,
+            0.5,
+            0.6,
+            0.55
+        ],
+        "parameters": 13159500,
+        "size_MB": 50.73
+    },
+    {
+        "model": "HR_DPGS_E3",
+        "file": "models/HR_DPGS_E3.pt",
+        "architecture": "high_resolution",
+        "thresholds": [
+            0.45,
+            0.5,
+            0.6,
+            0.55
+        ],
+        "parameters": 13161704,
+        "size_MB": 50.75
+    }
+]

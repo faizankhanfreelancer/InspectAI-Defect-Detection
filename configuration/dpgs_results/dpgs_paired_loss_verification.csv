@@ -1,0 +1,2 @@
+paired_gate_gradient,paired_head_gradient,objective_difference,background_penalty_overlap,model_weights_unchanged,device
+3.3200934569164837e-14,4.961027760220006e-05,3.6842538908565814e-08,0,True,cpu

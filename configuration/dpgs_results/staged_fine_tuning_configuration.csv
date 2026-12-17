@@ -1,0 +1,13 @@
+stage,component,trainable,learning_rate,trainable_parameters
+stage_1,encoder,False,0.0,0
+stage_1,decoder,False,0.0,0
+stage_1,head,True,0.0001,580
+stage_1,gate,True,0.001,32
+stage_2,encoder,False,0.0,0
+stage_2,decoder,True,5e-05,2462656
+stage_2,head,True,0.0001,580
+stage_2,gate,True,0.0005,32
+stage_3,encoder,True,1e-05,10696232
+stage_3,decoder,True,3e-05,2462656
+stage_3,head,True,5e-05,580
+stage_3,gate,True,0.0001,32

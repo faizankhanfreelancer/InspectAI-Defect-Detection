@@ -1,0 +1,4 @@
+left_patch,right_patch,overlap_pixels_width,clean_equal,glare_equal,mask_equal,alpha_equal
+0,1,128,True,True,True,True
+1,2,128,True,True,True,True
+2,3,192,True,True,True,True

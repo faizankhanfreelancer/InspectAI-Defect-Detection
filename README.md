@@ -14,9 +14,11 @@ InspectAI is a local workstation application for reviewing predicted surface def
 
 [Application guide](INSPECTAI.md) · [Research methodology](docs/research/methodology.md) · [Architecture and workflows](docs/architecture.md) · [Checkpoint setup](models/README.md)
 
-## Problem and research objectives
+## Problem, literature, and research gap
 
-Scratches, thin marks, micro-defects, and low-contrast defects can differ from the background by only a few pixels or a small intensity change. Specular reflections and rolling textures can produce similar signals. Industrial inspection research identifies small targets, imbalance, lighting, and cross-scenario evaluation as persistent challenges. [Industrial surface-defect review](https://www.mdpi.com/2076-3417/11/16/7657) · [Steel inspection review](https://www.mdpi.com/2227-7080/14/10/644)
+Scratches, thin marks, micro-defects, and low-contrast defects can differ from the background by only a few pixels or a small intensity change. Specular reflections and rolling textures can produce similar signals. Industrial inspection research identifies small targets, imbalance, lighting, and cross-scenario evaluation as persistent challenges. The gap addressed here is the trade-off between suppressing glare in smooth, bright regions and preserving genuine defect features nearby. [Industrial surface-defect review](https://www.mdpi.com/2076-3417/11/16/7657) · [Steel inspection review](https://www.mdpi.com/2227-7080/14/10/644)
+
+### Research objectives
 
 The research question was whether a model could reduce new false positives under synthetic glare while retaining or improving segmentation of micro, thin, and low-contrast defects. The study compared a pretrained baseline, progressive fine-tuning, end-to-end fine-tuning, and an added full-resolution detail path. It evaluated results with a group-aware held-out split, per-class pixel metrics, component recall, and paired uncertainty intervals.
 
@@ -24,7 +26,9 @@ The research question was whether a model could reduce new false positives under
 
 HR-DPGS-C stands for **High-Resolution Detail-Protected Glare Suppression**. An EfficientNet-B3 encoder and U-Net decoder predict four independent logit maps. The glare gate uses broad luminance to identify bright regions and local luminance variation to protect detail. The high-resolution branch extracts full-resolution detail features and learns a four-channel residual on top of the frozen, gated model. The backbone and decoder follow published architectures. [EfficientNet, Tan and Le](https://proceedings.mlr.press/v97/tan19a.html) · [U-Net, Ronneberger et al.](https://arxiv.org/abs/1505.04597) · [Architecture and training details](docs/research/methodology.md)
 
-The study uses the Severstal Steel Defect Detection competition data. Images are **1,600 × 256**, with run-length encoded masks for **Class 1–4**. The study’s group-aware split uses **8,795 training**, **1,886 validation**, and **1,887 held-out test** images from the labeled corpus. Locked test conditions are clean, mild, moderate, and severe synthetic glare, with strengths 0.00, 0.25, 0.50, and 0.80. The research guide documents RGB normalization, crop extraction, sampling, paired losses, checkpoint selection, and the distinction between the released inference path and pilot code. [Competition data](https://www.kaggle.com/competitions/severstal-steel-defect-detection/data) · [Research methodology](docs/research/methodology.md)
+The study uses **12,568 labeled images** from the Severstal Steel Defect Detection competition. Images are **1,600 × 256**, with run-length encoded masks for **Class 1–4**. The split keeps each image group together and uses **8,795 training**, **1,886 validation**, and **1,887 held-out test** images. Training patches are **512 × 256**. Locked test conditions are clean, mild, moderate, and severe synthetic glare, with strengths 0.00, 0.25, 0.50, and 0.80. The research guide documents RGB normalization, crop extraction, sampling, paired losses, checkpoint selection, and the released inference path. [Competition data](https://www.kaggle.com/competitions/severstal-steel-defect-detection/data) · [Research methodology](docs/research/methodology.md)
+
+### System architecture
 
 ```mermaid
 flowchart LR
@@ -50,14 +54,29 @@ Percentages come from the [locked comparison CSV](results/final_evaluation/final
 | End-to-End E1 | 99.54% | 56.07% | 56.27% | 55.54% | 40.44% |
 | HR-DPGS E3 | 99.54% | 56.26% | 56.34% | **55.65%** | 40.20% |
 
-| Model | Micro recall | Severe micro recall | Thin recall | Low-contrast Dice | New glare FP reduction | Total glare FP reduction |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Original C | 59.62% | 50.00% | 60.58% | 53.23% | Reference | Reference |
-| Progressive E3 | 59.62% | 50.00% | 63.78% | 57.19% | 1.51% | −4.45% |
-| End-to-End E1 | 59.62% | 50.00% | 62.82% | 58.79% | 20.27% | 7.30% |
-| HR-DPGS E3 | **63.46%** | **53.85%** | 58.65% | 58.69% | **46.79%** | **28.77%** |
+| Model | Micro recall | Severe micro recall | Small recall | Thin recall | Low-contrast Dice | New glare FP reduction | Total glare FP reduction |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original C | 59.62% | 50.00% | 62.31% | 60.58% | 53.23% | Reference | Reference |
+| Progressive E3 | 59.62% | 50.00% | 60.04% | 63.78% | 57.19% | 1.51% | −4.45% |
+| End-to-End E1 | 59.62% | 50.00% | 60.42% | 62.82% | 58.79% | 20.27% | 7.30% |
+| HR-DPGS E3 | **63.46%** | **53.85%** | 60.98% | 58.65% | 58.69% | **46.79%** | **28.77%** |
 
 Background dominates the pixel counts, so accuracy can remain near 99.5% while the model misses defects or produces false positives. Dice and IoU measure overlap, and component recall shows whether annotated regions were detected. In the locked evaluation, a component is detected when its predicted mask covers at least half its annotated area. [Component results](results/final_evaluation/final_component_detection.csv)
+
+### Illumination comparison
+
+| Model | Clean Dice | Mild glare Dice | Moderate glare Dice | Severe glare Dice |
+| --- | ---: | ---: | ---: | ---: |
+| Original C | 51.80% | 51.13% | 49.60% | 48.36% |
+| Progressive E3 | 55.27% | 54.50% | 52.92% | 51.38% |
+| End-to-End E1 | 57.61% | 56.47% | 54.79% | 53.29% |
+| HR-DPGS E3 | 57.82% | 56.69% | 54.90% | 53.17% |
+
+![Macro F1 and Dice by synthetic glare severity for the four evaluated models](figures/02_illumination_robustness.png)
+
+The four models lost Dice as synthetic glare increased. HR-DPGS E3 reduced new glare false-positive pixels from 247,025 to 131,442 relative to Original C. [Illumination CSV](results/final_evaluation/final_illumination_comparison.csv) · [False-positive figure](figures/04_glare_false_positives.png)
+
+### Statistical analysis
 
 | HR-DPGS E3 versus Original C | Observed change | 95% paired group-bootstrap interval |
 | --- | ---: | ---: |
@@ -130,7 +149,7 @@ The [browser integration procedure](INSPECTAI.md#verification) uses a separate d
 | `source/` | Released native inference, model architecture, and reconstructed research source |
 | `models/`, `configuration/` | Checkpoint instructions, registry, and selected research settings |
 | `results/` | Original aggregate training, validation-era, and held-out CSVs |
-| `docs/` | Technical documentation, research notes, and application screenshots |
+| `docs/`, `figures/` | Technical documentation, application screenshots, and selected aggregate research figures |
 | `scripts/`, `tests/` | Windows setup, model verification, automated API and browser coverage |
 
 ## Limitations and future work
@@ -139,4 +158,6 @@ The gain in micro-defect recall is inconclusive, thin-defect recall declined num
 
 The publication includes selected aggregate research outputs. Dataset files, sample-derived visuals, image-level research records, and weight binaries require separate rights review. The project has no declared public software license. [Data and artifact provenance](docs/research/provenance.md)
 
-Maintained by **Faizan Khan**.
+## Author
+
+Maintained by **Faizan Khan**. [GitHub profile](https://github.com/faizankhanfreelancer)

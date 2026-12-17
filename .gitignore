@@ -51,7 +51,10 @@ secrets.*
 # Local data and artifacts without verified redistribution terms
 /data/
 /datasets/
-/figures/
+/figures/*
+!/figures/02_illumination_robustness.png
+!/figures/04_glare_false_positives.png
+!/figures/07_confusion_matrix_HR_DPGS_E3.png
 /configuration/dataset_audit/
 /configuration/splits/
 /results/hr_epoch_*_manifest.csv

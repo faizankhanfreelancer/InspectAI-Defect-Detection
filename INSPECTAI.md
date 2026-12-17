@@ -4,7 +4,7 @@ InspectAI runs the packaged HR-DPGS-C surface-segmentation model on a local CPU.
 
 ## Windows setup
 
-Run the following commands from the inner `HR_DPGS_Final_Project` directory, where `models` and `source` are located.
+Run the following commands from the repository root, where `models` and `source` are located. For a fresh clone, first place the [authorized checkpoints](models/README.md) in `models/`.
 
 ```powershell
 .\scripts\setup-windows.cmd

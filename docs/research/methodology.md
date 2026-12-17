@@ -1,5 +1,9 @@
 # Research methodology
 
+**Research title:** Illumination-Invariant Micro-Defect Detection in Industrial Products Using Deep Learning
+
+Illumination invariance is the research objective. The evaluation measures response to synthetic glare on Severstal.
+
 ## Dataset and preprocessing
 
 The [Severstal competition](https://www.kaggle.com/competitions/severstal-steel-defect-detection/data) provides RGB steel surface images and run-length encoded defect masks. InspectAI keeps the supplied numeric labels 1–4. The group-aware split uses 8,795 training, 1,886 validation, and 1,887 held-out images. Duplicate and near-duplicate auditing informed image grouping. The [data code](../../source/dpgs/data.py) includes RLE decoding, group allocation, component profiling, and paired image/mask crops. The archival audit also includes other datasets. The comparison tables here apply to Severstal.
@@ -31,6 +35,10 @@ The archived [staged configuration](../../configuration/dpgs_results/staged_fine
 The four exports are the ungated **Original C** baseline, **Progressive E3**, **End-to-End E1**, and **HR-DPGS E3**, whose frozen gated parent is augmented with the full-resolution branch. The [training history](../../results/hr_training_history.csv) records three high-resolution epochs with 512 updates each and loss decreasing from 0.4747 to 0.4552. In the [matched-parent comparison](../../results/hr_matched_parent_comparison.csv), E3 reduced new false-positive pixels by 15,365 and differed by −0.19 pp Dice, −3.57 pp micro recall, and −4.26 pp thin recall. This is prior validation-era evidence. The [locked held-out comparison](../../results/final_evaluation/final_model_comparison.csv) is a separate evaluation against the packaged baselines.
 
 ## Confusion matrices
+
+![Four binary confusion matrices for HR-DPGS E3 under severe synthetic glare](../../figures/07_confusion_matrix_HR_DPGS_E3.png)
+
+The original figure shows the severe condition. Rows are actual labels and columns are predicted labels. Each panel includes pixel counts and percentages within its actual-label row.
 
 Clean-condition pixel counts for the baseline and high-resolution model are shown below. Each row defines a binary confusion matrix for a single class. Consult the complete [confusion CSV](../../results/final_evaluation/final_confusion_matrices.csv) for all checkpoints and lighting conditions. [Condition metrics](../../results/final_evaluation/final_illumination_comparison.csv) and [per-class metrics](../../results/final_evaluation/final_classwise_performance.csv) provide complementary views.
 
